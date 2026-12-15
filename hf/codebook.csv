@@ -1,0 +1,54 @@
+column,scale,item_text,scoring,response_scale,timeframe,status
+participant_id,id,Anonymous participant code (no names or emails),,text,,required
+age,covariate,Age in years,,integer 18+,,required
+social_media_hours_daily,covariate,"On a typical day in the past two weeks, about how many hours did you spend on social media?",,number 0-24,past 2 weeks,required
+ds_01,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_02,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_03,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_04,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_05,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_06,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_07,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_08,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_09,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_10,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_11,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_12,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_13,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_14,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+ds_15,doomscrolling,[Item text from Sharma et al. 2022; not reproduced here],see original,see original [VERIFY],see original,validated
+na_01,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+na_02,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+na_03,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+na_04,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+na_05,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+na_06,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+na_07,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+na_08,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+na_09,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+na_10,negative_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_01,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_02,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_03,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_04,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_05,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_06,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_07,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_08,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_09,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+pa_10,positive_affect,[Item from your licensed affect measure],,match instrument,match instrument,validated
+eb_1,fasi_blunting,"When I see distressing news now, I feel less than I used to.",,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+eb_2,fasi_blunting,Stories of suffering seem to blur together for me.,,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+eb_3,fasi_blunting,I notice I feel nothing about news I think I should care about.,,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+hv_1,fasi_hypervigilance,I feel I need to keep checking so I am not caught off guard.,,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+hv_2,fasi_hypervigilance,Ordinary places feel less safe to me than they did a year ago.,,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+hv_3,fasi_hypervigilance,I find it hard to relax when I have not checked the news for a while.,,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+hl_1,fasi_helplessness,Most problems I read about feel beyond anything I could influence.,,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+hl_2,fasi_helplessness,Reading the news leaves me feeling that effort does not change much.,,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+hl_3,fasi_helplessness,"After scrolling, I feel less motivated to act on things I care about.",,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+ac_1,fasi_awe_curiosity,"In the past two weeks, something in nature, art or people genuinely amazed me.",,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+ac_2,fasi_awe_curiosity,I often want to learn more about things simply because they interest me.,,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+ac_3,fasi_awe_curiosity,I have stopped noticing small good things in my day.,reverse,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+pr_1,fasi_presence,"When I am with people I care about, my mind stays with them, not my feed.",,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+pr_2,fasi_presence,I check my phone during conversations even when I do not mean to.,reverse,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
+pr_3,fasi_presence,People close to me have said I seem distracted.,reverse,1 Strongly disagree to 5 Strongly agree,past 2 weeks,"DRAFT, not validated"
