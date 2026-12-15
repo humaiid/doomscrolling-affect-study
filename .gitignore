@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+results/
+selftest_output/
+data/*.csv
+!data/codebook.csv
+!data/survey_template_EMPTY.csv
+paper/*.aux
+paper/*.log
+paper/*.out
