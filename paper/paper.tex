@@ -1,0 +1,1003 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The Quiet Toll: Doomscrolling and the Narrowing of Everyday Emotion},
+  pdfauthor={Humaid Bin Abed Alaryani, Zayed University, Abu Dhabi},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The Quiet Toll: Doomscrolling and the Narrowing of
+Everyday Emotion}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A behavioral synthesis, a working model, and an
+open measurement protocol}
+\author{Humaid Bin Abed Alaryani, Zayed University, Abu
+Dhabi}
+\date{Preprint v0.2, December 2026. Not peer reviewed.}
+
+\begin{document}
+\maketitle
+
+\hypertarget{abstract}{%
+\subsection{Abstract}\label{abstract}}
+
+Most writing about doomscrolling stops at anxiety and lost
+sleep. Those costs are real, but they are the loud ones.
+This paper looks at the quieter ones: the slow flattening of
+compassion, the habit of scanning for threat, the sense that
+nothing you do matters, the shrinking room for awe and
+curiosity, attention that stays stuck on the last headline,
+and the half-presence people bring to the people in front of
+them. We synthesize peer-reviewed work on doomscrolling,
+problematic news consumption, media exposure to collective
+trauma, attention, and emotion regulation. The evidence base
+is young and mostly cross-sectional. Still, a consistent
+picture shows up. Doomscrolling is a measurable behavior
+distinct from ordinary news use
+(\protect\hyperlink{ref-20}{Sharma et al., 2022}). It
+travels with psychological distress and lower wellbeing
+(\protect\hyperlink{ref-18}{Satici et al., 2023}), and with
+existential anxiety in student samples from two countries
+(\protect\hyperlink{ref-19}{Shabahang et al., 2024}). In
+daily-diary and longitudinal designs, exposure and distress
+appear to feed each other (\protect\hyperlink{ref-13}{Price
+et al., 2022}; \protect\hyperlink{ref-21}{Thompson et al.,
+2019}). We organize this into a testable model, the
+Doomscrolling Affective Loop, map its likely effects across
+nine domains of daily life, and release a scoring pipeline
+and survey schema so others can test the model on real data.
+No empirical results are reported here. Everything we claim
+is traced to a source in an audit table, and every claim we
+could not fully verify is flagged.
+
+\textbf{How to read the citations.} Citations follow APA 7th
+edition author-date style. In the PDF, each citation links
+to its full entry in the reference list, and each entry has
+a DOI or web link. Sentences marked \emph{(our
+interpretation)} or \emph{(our proposal)} are the author's
+own argument, not a finding from a source.
+
+\textbf{Keywords:} doomscrolling, problematic news
+consumption, compassion fatigue, attention residue, learned
+helplessness, awe, digital wellbeing
+
+\hypertarget{introduction}{%
+\subsection{1. Introduction}\label{introduction}}
+
+You open your phone to check the weather. Forty minutes
+later you know the death toll of a disaster on another
+continent, the latest twist in a political fight you can't
+influence, and three new reasons to worry about the economy.
+The weather is still unchecked.
+
+That pattern now has a name. ``Doomscrolling'' was first
+used in a tweet in 2018 and took off in 2020, according to
+Benjamin Johnson, a co-author of the first doomscrolling
+scale (\protect\hyperlink{ref-20}{Sharma et al., 2022}),
+speaking in a University of Florida feature
+(\protect\hyperlink{ref-26}{University of Florida College of
+Journalism and Communications, 2022}). Researchers soon
+asked whether it was a new behavior or just a new label for
+heavy news use. Sharma et
+al.~(\protect\hyperlink{ref-20}{2022}) built the first
+validated measure and found it was something distinct:
+compulsive scrolling through negative content, tied to
+passive social media use and poor self-control, and separate
+from simply wanting to stay informed. Problematic news
+consumption, the broader cousin, turns out to be common. In
+a survey of 1,100 US adults, McLaughlin et
+al.~(\protect\hyperlink{ref-12}{2023}) found 16.5\% showed
+signs of severely problematic news consumption, and that
+group reported more mental and physical ill-being. A later
+replication by the same team found a smaller severe group,
+7.5\% (\protect\hyperlink{ref-24}{McLaughlin et al., 2025}).
+
+Here is the gap this paper tries to fill. The research to
+date mostly measures distress: anxiety, depression, stress
+symptoms. Those are the right first questions. But a few
+strands of evidence hint at something wider. Compassion
+fatigue toward social problems was documented in news
+audiences long before smartphones
+(\protect\hyperlink{ref-9}{Kinnick et al., 1996}). In
+Iranian students, doomscrolling also predicted misanthropy,
+a dislike of people, though the same link did not appear in
+the American sample (\protect\hyperlink{ref-19}{Shabahang et
+al., 2024}). And people who avoid the news now most often
+say they do it because the news hurts their mood
+(\protect\hyperlink{ref-15}{Reuters Institute for the Study
+of Journalism, 2025}).
+
+Beyond those findings, this paper starts from an observation
+we have not tested: people talk about feeling numb, about
+caring less and then feeling guilty, about a world that
+feels more dangerous than their own street, about lost focus
+and lost wonder \emph{(our interpretation, not a finding)}.
+Those descriptions are the motivation for the study. They
+are not evidence.
+
+Those reports point at a wider band of emotion than anxiety
+alone. So we ask three questions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  What mechanisms, with evidence behind them, could link
+  compulsive negative scrolling to these quieter emotional
+  shifts?
+\item
+  Where in daily life should we expect those shifts to show
+  up, and how strong is the evidence for each?
+\item
+  How could someone measure all of this in an open,
+  reproducible way?
+\end{enumerate}
+
+The paper is a synthesis, not an empirical study. We release
+a measurement protocol and analysis code. We do not release
+findings, because we have not collected data. Section 7 is
+blunt about what that means.
+
+\hypertarget{method}{%
+\subsection{2. Method}\label{method}}
+
+This is a narrative review with a conceptual model. It is
+not a systematic review or a meta-analysis, and it reports
+no new data.
+
+\textbf{Search.} Sources were found between 14 and 15
+December 2026 through keyword searches of the open web,
+publisher sites, PubMed and PubMed Central, university
+repositories and library catalogs. Search terms included
+\emph{doomscrolling}, \emph{problematic news consumption},
+\emph{media exposure and distress}, \emph{compassion
+fatigue}, \emph{attention residue}, \emph{learned
+helplessness}, \emph{negativity bias} and \emph{news
+avoidance}. Reference lists of key papers were also
+followed.
+
+\textbf{Inclusion.} We kept peer-reviewed studies, scholarly
+reviews and books, and one large international survey
+report, when they spoke directly to a mechanism or outcome
+in the model. Three press or institutional sources are cited
+only for a quotation or a background fact, never as evidence
+for a finding.
+
+\textbf{Verification.} Every reference was matched against
+at least one independent bibliographic record: a publisher
+page, PubMed or PubMed Central, a university repository, a
+library catalog or RePEc. Each claim was checked against the
+source's abstract or full text where it was available.
+Claims that rest on a general mechanism not yet tested on
+doomscrolling are labelled as such in the text.
+SOURCES\_AUDIT.md maps every claim to its source and records
+how it was checked.
+
+\textbf{What this method cannot do.} The search was not
+systematic, so relevant studies, including ones that
+disagree with this paper, may be missing. There was no
+formal risk-of-bias assessment and no pooling of effect
+sizes.
+
+\hypertarget{psychological-and-neurobehavioral-mechanisms}{%
+\subsection{3. Psychological and Neurobehavioral
+Mechanisms}\label{psychological-and-neurobehavioral-mechanisms}}
+
+Six mechanisms do most of the work. Some have strong
+evidence in general psychology but have not been tested on
+doomscrolling directly. We say which is which.
+
+\hypertarget{negativity-bias-the-feeds-raw-material}{%
+\subsubsection{3.1 Negativity bias: the feed's raw
+material}\label{negativity-bias-the-feeds-raw-material}}
+
+People weigh bad things more heavily than equivalent good
+things. Rozin and Royzman (\protect\hyperlink{ref-16}{2001})
+set out the forms this takes: negative events are more
+potent, grow more urgent as they come closer, dominate mixed
+impressions, and are more varied and more detailed in how we
+represent them. A feed doesn't have to be designed with
+malice to exploit this. If it ranks content by what holds
+attention, and negative content holds attention, the feed
+drifts dark on its own. Shabahang et
+al.~(\protect\hyperlink{ref-19}{2024}) frame doomscrolling
+as negativity bias meeting a media culture that already
+leads with the worst news.
+
+Evidence status: strong for the bias itself; inferential for
+its role in feed composition.
+
+\hypertarget{intermittent-reward-why-the-thumb-keeps-moving}{%
+\subsubsection{3.2 Intermittent reward: why the thumb keeps
+moving}\label{intermittent-reward-why-the-thumb-keeps-moving}}
+
+Every pull-to-refresh is a small gamble. Most of the time
+the new content is more of the same. Sometimes it is a
+genuine update, the thing you were waiting for. Reward that
+arrives on an unpredictable schedule is known from operant
+conditioning research to produce persistent,
+extinction-resistant responding, the classic variable-ratio
+pattern (\protect\hyperlink{ref-4}{Ferster \& Skinner,
+1957}). Applied to doomscrolling, the ``reward'' isn't
+pleasure. It's resolution: the hope that the next post will
+finally make the situation make sense.
+
+Evidence status: strong in the conditioning literature; not
+tested directly on doomscrolling in the sources we verified.
+Treat this as a plausible mechanism, not a finding.
+
+\hypertarget{threat-monitoring-and-the-uncertainty-trap}{%
+\subsubsection{3.3 Threat monitoring and the uncertainty
+trap}\label{threat-monitoring-and-the-uncertainty-trap}}
+
+Seeking information is a normal way to cope with threat.
+Buchanan et al.~(\protect\hyperlink{ref-2}{2021}) open their
+paper with exactly this point: paying attention to negative
+information can be adaptive because it prepares us for
+danger. The trouble starts when the danger is diffuse,
+ongoing and outside personal control, as a pandemic, a war
+or an economic crisis are. Then monitoring doesn't end in
+safety. It just continues \emph{(our interpretation,
+consistent with Thompson et al., 2019, and Price et al.,
+2022, in Section 3.4)}.
+
+McLaughlin et al.~(\protect\hyperlink{ref-12}{2023})
+describe the severe end of this as a state of constant high
+alert, where people check the news to ease the feeling of
+threat, and the checking makes the world feel more
+dangerous. One of the five dimensions they measured is
+exactly this: trying to reduce threat by consuming more
+news.
+
+A note on physiology. It is tempting to describe this as
+``cortisol-driven'' threat scanning. We could not find,
+among the sources we verified, a study that measured
+cortisol or other stress hormones during doomscrolling. The
+stress-physiology link is plausible, but for now it is a
+hypothesis.
+
+\hypertarget{the-exposure-distress-cycle}{%
+\subsubsection{3.4 The exposure-distress
+cycle}\label{the-exposure-distress-cycle}}
+
+The strongest evidence for a loop comes from research on
+media coverage of collective trauma. After the 2013 Boston
+Marathon bombings, people who took in six or more hours a
+day of bombing-related media reported more acute stress than
+people who had been at or near the bombings
+(\protect\hyperlink{ref-5}{Holman et al., 2014}). A
+three-year longitudinal follow-up of a national US sample
+went further: distress after one event predicted heavier
+media consumption during the next, which in turn predicted
+more distress (\protect\hyperlink{ref-21}{Thompson et al.,
+2019}).
+
+Daily data during COVID-19 show the same shape at a smaller
+time scale. Price et al.~(\protect\hyperlink{ref-13}{2022})
+tracked participants over 30 days and found that days with
+more social and traditional media consumption were linked to
+more depression and PTSD symptoms, especially among people
+with prior vulnerabilities such as childhood maltreatment.
+
+Evidence status: longitudinal and daily-diary evidence; the
+strongest tier in this paper. It still isn't experimental
+proof that scrolling causes distress.
+
+\hypertarget{attention-residue}{%
+\subsubsection{3.5 Attention
+residue}\label{attention-residue}}
+
+Switching tasks has a cost that outlasts the switch. Leroy
+(\protect\hyperlink{ref-10}{2009}) showed in two experiments
+that when people move from an unfinished task to a new one,
+part of their attention stays behind, and performance on the
+new task suffers. One detail matters: in her studies, simply
+finishing the first task was not enough. Residue dropped
+when people finished it under time pressure. A news feed is
+a machine for unfinished tasks: stories without endings,
+crises still unfolding \emph{(our interpretation)}. Hughes
+et al.~(\protect\hyperlink{ref-6}{2024}) tested something
+close to this at work, in two survey studies with employees
+in the United States and the United Kingdom. Doomscrolling
+predicted rumination, which predicted lower work engagement,
+and the link to rumination was stronger for people higher in
+neuroticism.
+
+A related claim, that the mere presence of a smartphone
+drains cognitive capacity (\protect\hyperlink{ref-22}{Ward
+et al., 2017}), is often cited. It deserves a caution. A
+pre-registered direct replication did not reproduce the
+effect (\protect\hyperlink{ref-17}{Ruiz Pardo \& Minda,
+2022}). We mention it for completeness and do not rely on
+it.
+
+\hypertarget{self-protective-numbing}{%
+\subsubsection{3.6 Self-protective
+numbing}\label{self-protective-numbing}}
+
+When the volume of suffering grows, compassion often falls
+instead of rising. Cameron and Payne
+(\protect\hyperlink{ref-3}{2011}) showed that this
+``collapse of compassion'' is partly an active choice:
+people expect mass suffering to overwhelm them, so they turn
+their feelings down in advance. The effect appeared mainly
+when people expected to be asked for help, and mainly in
+people skilled at regulating emotion.
+
+The media version of this was described decades earlier.
+Kinnick et al.~(\protect\hyperlink{ref-9}{1996}) found
+compassion fatigue toward several social problems in a
+general adult sample, and suggested that the style of media
+coverage may contribute to it.
+
+Put these together and doomscrolling looks like a training
+ground for numbness. Each session asks for more feeling than
+a person can afford, and the defense is to feel less
+\emph{(our interpretation; not yet tested for
+doomscrolling)}.
+
+Evidence status: experimental for the regulation mechanism;
+survey-based for media-linked compassion fatigue; untested
+for doomscrolling specifically.
+
+\hypertarget{daily-life-and-emotional-spectrum-impact-matrix}{%
+\subsection{4. Daily-Life and Emotional Spectrum Impact
+Matrix}\label{daily-life-and-emotional-spectrum-impact-matrix}}
+
+The matrix below sorts the likely effects into nine domains.
+``Confidence'' is our judgment of how strongly the verified
+evidence supports the link for doomscrolling or problematic
+news use specifically, not for the general mechanism.
+
+\footnotesize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Domain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What people notice
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main mechanism
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Key sources
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence tier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Confidence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Anxiety and stress & Restless, on edge, hard to stop
+checking & Threat monitoring, exposure-distress cycle &
+Price et al.~(\protect\hyperlink{ref-13}{2022}); McLaughlin
+et al.~(\protect\hyperlink{ref-12}{2023}); Holman et
+al.~(\protect\hyperlink{ref-5}{2014}) & Daily diary,
+cross-sectional, representative survey & High \\
+2 & Mood & Low after even short sessions & Negativity bias,
+emotional contagion & Buchanan et
+al.~(\protect\hyperlink{ref-2}{2021}) & Experimental (brief
+exposure) & Moderate to high \\
+3 & Wellbeing and life satisfaction & Life feels heavier in
+general & Distress as mediator & Satici et
+al.~(\protect\hyperlink{ref-18}{2023}) & Cross-sectional
+with SEM & Moderate \\
+4 & Hypervigilance & The world feels more dangerous than
+local experience suggests & Threat monitoring, cultivation &
+McLaughlin et al.~(\protect\hyperlink{ref-12}{2023});
+Thompson et al.~(\protect\hyperlink{ref-21}{2019}) &
+Cross-sectional, longitudinal & Moderate \\
+5 & Compassion and emotional blunting & Numbness, then guilt
+about it & Motivated down-regulation & Cameron \& Payne
+(\protect\hyperlink{ref-3}{2011}); Kinnick et
+al.~(\protect\hyperlink{ref-9}{1996}) & Experimental
+(mechanism), survey & Low to moderate (inferred) \\
+6 & Agency and hope & ``Nothing I do matters'' & Repeated
+exposure to uncontrollable events & Maier \& Seligman
+(\protect\hyperlink{ref-11}{2016}); Reuters Institute for
+the Study of Journalism (\protect\hyperlink{ref-15}{2025}) &
+Review (animal neuroscience), international survey & Low
+(inferred) \\
+7 & Trust and meaning & Cynicism about people, questions
+about meaning & Cultivation of a mean-world view & Shabahang
+et al.~(\protect\hyperlink{ref-19}{2024}) & Cross-sectional,
+two countries & Low to moderate (misanthropy in one of two
+samples) \\
+8 & Attention and work & Stuck on the last story, less
+engaged at work & Attention residue, rumination & Leroy
+(\protect\hyperlink{ref-10}{2009}); Hughes et
+al.~(\protect\hyperlink{ref-6}{2024}) & Experimental
+(mechanism), two employee surveys & Moderate \\
+9 & Presence with others & Half-listening, phone in hand &
+Displacement, divided attention & Przybylski \& Weinstein
+(\protect\hyperlink{ref-14}{2013}); Allcott et
+al.~(\protect\hyperlink{ref-1}{2020}) & Experimental,
+randomized field experiment & Low to moderate (indirect) \\
+\end{longtable}\normalsize
+
+A few rows need explanation.
+
+\textbf{Awe and curiosity are missing from the table on
+purpose.} We found no verified study linking doomscrolling
+to reduced awe or curiosity. We think the link is likely.
+Awe depends on perceived vastness and a need to update one's
+understanding (\protect\hyperlink{ref-8}{Keltner \& Haidt,
+2003}), and a mind busy with threat monitoring has less room
+for either. But that is a hypothesis, and putting it in a
+table would make it look like a finding. It appears in
+Section 5 as a prediction instead.
+
+\textbf{Agency (row 6) leans on indirect evidence.} Maier
+and Seligman (\protect\hyperlink{ref-11}{2016}) revised
+their own famous theory: in their animal work, passivity in
+the face of uncontrollable stress turned out to be the
+default response, and it is the detection of control that
+switches it off. If that carries over to people, a feed full
+of events the reader cannot affect offers no chance to
+detect control. The Reuters Institute's 2025 survey of
+nearly 100,000 people in 48 markets adds a behavioral clue:
+40\% said they sometimes or often avoid the news, and
+younger avoiders in particular reported feeling powerless in
+the face of big issues. Both pieces are suggestive. Neither
+tests doomscrolling.
+
+\textbf{Presence (row 9) is mostly about phones and social
+media in general.} Przybylski and Weinstein
+(\protect\hyperlink{ref-14}{2013}) found that a phone merely
+sitting in view during a conversation between strangers
+lowered closeness and connection, most clearly when the pair
+talked about something personally meaningful. Allcott et
+al.~(\protect\hyperlink{ref-1}{2020}) randomized people to
+deactivate Facebook for four weeks; they spent more time
+offline, including with family and friends, and reported
+higher subjective wellbeing. Hunt et
+al.~(\protect\hyperlink{ref-7}{2018}) found that limiting
+social media to 10 minutes per platform per day for three
+weeks reduced loneliness and depression in undergraduates.
+None of these isolate negative content, so we rate this row
+low to moderate.
+
+\textbf{Sleep is not rated in the table, but the evidence is
+starting to come in.} Camadan and Uzunoğlu
+(\protect\hyperlink{ref-28}{2025}) found that doomscrolling
+was associated with poorer sleep quality, partly through
+nomophobia, the fear of being without one's phone. Yang et
+al.~(\protect\hyperlink{ref-29}{2024}), working with 2,885
+Chinese university students, examined doomscrolling as a
+link in the two-way relationship between insomnia and
+depression. Both studies are cross-sectional, so the
+direction of the effect is still open.
+
+\hypertarget{conceptual-framework-the-doomscrolling-affective-loop}{%
+\subsection{5. Conceptual Framework: The Doomscrolling
+Affective
+Loop}\label{conceptual-framework-the-doomscrolling-affective-loop}}
+
+We propose a five-stage loop. It is a model to be tested,
+not a description of proven facts.
+
+\begin{verbatim}
+   (1) CUE                (2) SCAN                (3) PARTIAL RELIEF
+ uncertainty or   --->  negativity bias +  --->  "now I know"; brief
+ threat signal          intermittent reward      sense of control
+       ^                                                 |
+       |                                                 v
+ (5) RECALIBRATION   <---------------------   (4) RESIDUE
+ blunting, mean-world view,                  rumination, attention
+ helplessness; lower                         stuck on open stories,
+ threshold for the next cue                  mood dips
+\end{verbatim}
+
+\textbf{Stage 1, Cue.} Something signals threat or
+uncertainty: a notification, a headline, an anxious mood
+that arrives first and goes looking for a reason.
+
+\textbf{Stage 2, Scan.} The person starts scrolling.
+Negativity bias makes bad items stick. The occasional
+genuine update rewards the search on an unpredictable
+schedule.
+
+\textbf{Stage 3, Partial relief.} Finding the latest
+information gives a brief feeling of being prepared. This is
+the hook. Ytre-Arne and Moe
+(\protect\hyperlink{ref-23}{2021}) describe people in
+lockdown monitoring news intensely and finding it
+emotionally draining, then deliberately stepping away to
+cope. The relief is real, and it is short.
+
+\textbf{Stage 4, Residue.} Stories without endings stay open
+in the mind. Rumination follows
+(\protect\hyperlink{ref-6}{Hughes et al., 2024}). Mood
+drops, even after a few minutes
+(\protect\hyperlink{ref-2}{Buchanan et al., 2021}).
+
+\textbf{Stage 5, Recalibration.} This is the stage the
+existing literature measures least, and the one this paper
+cares most about. Over many cycles, we predict three slow
+shifts. Emotional responses get turned down in advance
+(blunting). The picture of the world, and possibly of
+people, darkens: doomscrolling went with existential anxiety
+in two countries and with misanthropy in one
+(\protect\hyperlink{ref-19}{Shabahang et al., 2024}). And
+the sense that one's actions matter weakens. Each shift
+lowers the threshold for the next cue, which closes the
+loop, as the longitudinal work by Thompson et
+al.~(\protect\hyperlink{ref-21}{2019}) would predict.
+
+\hypertarget{testable-predictions}{%
+\subsubsection{5.1 Testable
+predictions}\label{testable-predictions}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{P1.} Doomscrolling scores will correlate with
+  emotional blunting (lower self-reported emotional response
+  to distressing news) after controlling for total social
+  media time.
+\item
+  \textbf{P2.} Doomscrolling scores will correlate
+  negatively with frequency of everyday awe and curiosity,
+  after controlling for negative affect. This is the
+  prediction we are least sure of.
+\item
+  \textbf{P3.} In daily data, a day with heavy doomscrolling
+  will predict more rumination and lower presence with
+  others the next day, beyond that day's mood.
+\item
+  \textbf{P4.} Perceived agency will partly mediate the link
+  between doomscrolling and hopelessness.
+\item
+  \textbf{P5.} People who end a news session on purpose,
+  with a set time limit and one complete article instead of
+  the feed, will show less residue than people who stop
+  mid-feed. This adapts Leroy's
+  (\protect\hyperlink{ref-10}{2009}) finding that finishing
+  a task under time pressure reduces residue.
+\end{itemize}
+
+\hypertarget{mitigation-and-design-interventions}{%
+\subsection{6. Mitigation and Design
+Interventions}\label{mitigation-and-design-interventions}}
+
+The useful question isn't ``should people stop reading the
+news?'' Most should not. Ytre-Arne and Moe
+(\protect\hyperlink{ref-23}{2021}) found that even highly
+engaged citizens avoided news on purpose and at times, as a
+coping strategy, and the press release for McLaughlin et
+al.~(\protect\hyperlink{ref-12}{2023}) noted that people may
+stop, or sharply cut back, their news use once they see it
+harming their mental health
+(\protect\hyperlink{ref-25}{Taylor \& Francis Group, 2022}).
+Avoidance is a sign of the problem, not a fix for it
+\emph{(our interpretation)}. Changing the shape of the habit
+might work better.
+
+\hypertarget{for-individuals}{%
+\subsubsection{6.1 For individuals}\label{for-individuals}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Swap the content, not just the time.} In Buchanan
+  et al.~(\protect\hyperlink{ref-2}{2021}), a few minutes of
+  COVID news lowered mood, while the same amount of time
+  spent on stories of kind acts during the pandemic did not.
+  Deliberately mixing in constructive or kindness-focused
+  content is a cheap experiment.
+\item
+  \textbf{Close the loop on purpose.} Since unfinished
+  stories leave residue (\protect\hyperlink{ref-10}{Leroy,
+  2009}), set a time limit and end the session with one
+  complete piece instead of the endless feed. In Leroy's
+  studies, finishing helped mainly when it happened under
+  time pressure. This is our extrapolation, and it is
+  prediction P5.
+\item
+  \textbf{Ration, don't quit.} The 10-minutes-per-platform
+  limit in Hunt et al.~(\protect\hyperlink{ref-7}{2018})
+  improved loneliness and depression without asking students
+  to give social media up.
+\item
+  \textbf{Separate staying informed from monitoring.} Choose
+  a fixed time and a few trusted sources. Monitoring is
+  open-ended. Being informed has an end \emph{(our
+  proposal)}.
+\end{itemize}
+
+\hypertarget{for-platforms-and-designers}{%
+\subsubsection{6.2 For platforms and
+designers}\label{for-platforms-and-designers}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Give feeds an ending.} Infinite scroll removes the
+  natural stopping point. A visible ``you're caught up''
+  marker brings it back \emph{(our proposal; we found no
+  verified study testing it)}.
+\item
+  \textbf{Offer user control over negativity.} Benjamin
+  Johnson, a co-author of Sharma et
+  al.~(\protect\hyperlink{ref-20}{2022}), said in a World
+  Economic Forum article that platforms could let users
+  customize their news feeds in more depth
+  (\protect\hyperlink{ref-27}{World Economic Forum, 2022}).
+  A tone or intensity filter for crisis content is one
+  version \emph{(our proposal)}.
+\item
+  \textbf{Surface agency.} When a feed shows a crisis, also
+  show a concrete action the reader can take. If the
+  detection of control is what counters passivity
+  (\protect\hyperlink{ref-11}{Maier \& Seligman, 2016}),
+  design can supply some of that control \emph{(our
+  proposal)}.
+\item
+  \textbf{Pace repetition of graphic content.} Holman et
+  al.~(\protect\hyperlink{ref-5}{2014}) and Thompson et
+  al.~(\protect\hyperlink{ref-21}{2019}) link repeated
+  exposure to trauma coverage, not single exposures, to
+  distress. De-duplicating graphic footage is a direct
+  response \emph{(our proposal)}.
+\end{itemize}
+
+\hypertarget{for-newsrooms}{%
+\subsubsection{6.3 For newsrooms}\label{for-newsrooms}}
+
+Four in ten now avoid news at least sometimes, and the most
+common reason given in 2025 was its effect on mood
+(\protect\hyperlink{ref-15}{Reuters Institute for the Study
+of Journalism, 2025}). Coverage that includes responses and
+solutions, not only harms, is a plausible way to keep
+readers informed without burning them out. This is a design
+hypothesis worth testing, not a settled finding.
+
+\hypertarget{limitations}{%
+\subsection{7. Limitations}\label{limitations}}
+
+This section matters more than most.
+
+\textbf{No data.} This paper reports no empirical results.
+The analysis code ships with a self-test that generates
+random numbers to check that the pipeline runs. Those
+numbers are labeled as simulated and must never be reported
+as findings.
+
+\textbf{Mostly cross-sectional evidence.} Most doomscrolling
+studies measure everything at one time point. They show
+association, not cause. Reverse causation is likely: anxious
+people may doomscroll more, not only the other way round.
+The longitudinal and daily-diary studies
+(\protect\hyperlink{ref-13}{Price et al., 2022};
+\protect\hyperlink{ref-21}{Thompson et al., 2019}) help, but
+they are about trauma coverage and COVID-19, which may not
+generalize to everyday feeds.
+
+\textbf{Samples.} Several studies reviewed here use students
+(\protect\hyperlink{ref-7}{Hunt et al., 2018};
+\protect\hyperlink{ref-19}{Shabahang et al., 2024}) or US
+samples (\protect\hyperlink{ref-5}{Holman et al., 2014};
+\protect\hyperlink{ref-12}{McLaughlin et al., 2023};
+\protect\hyperlink{ref-21}{Thompson et al., 2019}).
+Shabahang et al.~(\protect\hyperlink{ref-19}{2024}) at least
+compares two countries, Iran and the United States. We found
+no study of doomscrolling in Gulf countries, including the
+UAE. That is a gap and an opportunity.
+
+\textbf{Self-report.} Doomscrolling scales ask people to
+judge their own behavior. Screen-time logs and experience
+sampling would make the measurement more objective.
+
+\textbf{Inferred links.} Rows 5, 6 and 9 of the matrix and
+stage 5 of the model rely on general mechanisms that have
+not been tested on doomscrolling. We have tried to label
+every such step.
+
+\textbf{Replication.} At least one cited effect did not
+replicate (\protect\hyperlink{ref-17}{Ruiz Pardo \& Minda,
+2022}; \protect\hyperlink{ref-22}{Ward et al., 2017}).
+Another came out smaller. In a two-wave replication by the
+same team, the ``severely problematic'' group was 7.5\% of
+the sample, against 16.5\% in the original, and the link to
+physical ill-being did not hold over time, though the link
+to mental ill-being did
+(\protect\hyperlink{ref-24}{McLaughlin et al., 2025}). Treat
+the 16.5\% figure as one estimate, not a settled rate.
+
+\hypertarget{conclusion}{%
+\subsection{8. Conclusion}\label{conclusion}}
+
+Doomscrolling is not only an anxiety problem. The evidence,
+thin as it still is, points to a habit that can reshape how
+people feel more broadly: what they notice, how much they
+let themselves care, how much they believe they can act, and
+how present they are with the people around them. Most of
+that wider picture is still unmeasured. The model and tools
+in this paper are meant to make it measurable.
+
+\hypertarget{declarations}{%
+\subsection{Declarations}\label{declarations}}
+
+\textbf{Data and code availability.} No data were collected
+for this paper. The survey codebook, empty data template and
+analysis code are openly available at
+https://github.com/humaiid/doomscrolling-affect-study and
+https://huggingface.co/datasets/humaiid/doomscrolling-affect-protocol.
+
+\textbf{Funding.} This work received no external funding.
+
+\textbf{Competing interests.} The author declares no
+competing interests.
+
+\textbf{Author contributions (CRediT).} Humaid Bin Abed
+Alaryani: conceptualization, investigation, methodology,
+software, writing (original draft, review and editing).
+
+\textbf{Ethics.} This paper involved no human participants.
+Collecting data with the released protocol requires approval
+from a research ethics committee and informed consent.
+
+\textbf{Preprint status and license.} This is a preprint
+that has not been peer reviewed. The text is released under
+the Creative Commons Attribution 4.0 International license
+(CC BY 4.0); the code is released under the MIT license.
+
+\hypertarget{references}{%
+\subsection{References}\label{references}}
+\begingroup\setlength{\parindent}{-0.5in}\setlength{\leftskip}{0.5in}
+
+
+\protect\hypertarget{ref-1}{}{}Allcott, H., Braghieri, L.,
+Eichmeyer, S., \& Gentzkow, M. (2020). The welfare effects
+of social media. \emph{American Economic Review, 110}(3),
+629-676. https://doi.org/10.1257/aer.20190658
+
+\protect\hypertarget{ref-2}{}{}Buchanan, K., Aknin, L. B.,
+Lotun, S., \& Sandstrom, G. M. (2021). Brief exposure to
+social media during the COVID-19 pandemic: Doom-scrolling
+has negative emotional consequences, but kindness-scrolling
+does not. \emph{PLOS ONE, 16}(10), Article e0257728.
+https://doi.org/10.1371/journal.pone.0257728
+
+\protect\hypertarget{ref-28}{}{}Camadan, F., \& Uzunoğlu, Ö.
+(2025). The role of FoMO and nomophobia in explaining the
+relationship between doomscrolling and poor sleep quality.
+\emph{BMC Psychology, 14}(1), Article 115.
+https://doi.org/10.1186/s40359-025-03865-9
+
+\protect\hypertarget{ref-3}{}{}Cameron, C. D., \& Payne, B.
+K. (2011). Escaping affect: How motivated emotion regulation
+creates insensitivity to mass suffering. \emph{Journal of
+Personality and Social Psychology, 100}(1), 1-15.
+https://doi.org/10.1037/a0021643
+
+\protect\hypertarget{ref-4}{}{}Ferster, C. B., \& Skinner,
+B. F. (1957). \emph{Schedules of reinforcement}.
+Appleton-Century-Crofts.
+
+\protect\hypertarget{ref-5}{}{}Holman, E. A., Garfin, D. R.,
+\& Silver, R. C. (2014). Media's role in broadcasting acute
+stress following the Boston Marathon bombings.
+\emph{Proceedings of the National Academy of Sciences,
+111}(1), 93-98. https://doi.org/10.1073/pnas.1316265110
+
+\protect\hypertarget{ref-6}{}{}Hughes, I. M., Keith, M. G.,
+Lee, J., \& Gray, C. E. (2024). Working, scrolling, and
+worrying: Doomscrolling at work and its implications for
+work engagement. \emph{Computers in Human Behavior, 153},
+Article 108130. https://doi.org/10.1016/j.chb.2023.108130
+
+\protect\hypertarget{ref-7}{}{}Hunt, M. G., Marx, R.,
+Lipson, C., \& Young, J. (2018). No more FOMO: Limiting
+social media decreases loneliness and depression.
+\emph{Journal of Social and Clinical Psychology, 37}(10),
+751-768. https://doi.org/10.1521/jscp.2018.37.10.751
+
+\protect\hypertarget{ref-8}{}{}Keltner, D., \& Haidt, J.
+(2003). Approaching awe, a moral, spiritual, and aesthetic
+emotion. \emph{Cognition and Emotion, 17}(2), 297-314.
+https://doi.org/10.1080/02699930302297
+
+\protect\hypertarget{ref-9}{}{}Kinnick, K. N., Krugman, D.
+M., \& Cameron, G. T. (1996). Compassion fatigue:
+Communication and burnout toward social problems.
+\emph{Journalism \& Mass Communication Quarterly, 73}(3),
+687-707. https://doi.org/10.1177/107769909607300314
+
+\protect\hypertarget{ref-10}{}{}Leroy, S. (2009). Why is it
+so hard to do my work? The challenge of attention residue
+when switching between work tasks. \emph{Organizational
+Behavior and Human Decision Processes, 109}(2), 168-181.
+https://doi.org/10.1016/j.obhdp.2009.04.002
+
+\protect\hypertarget{ref-11}{}{}Maier, S. F., \& Seligman,
+M. E. P. (2016). Learned helplessness at fifty: Insights
+from neuroscience. \emph{Psychological Review, 123}(4),
+349-367. https://doi.org/10.1037/rev0000033
+
+\protect\hypertarget{ref-12}{}{}McLaughlin, B., Gotlieb, M.
+R., \& Mills, D. J. (2023). Caught in a dangerous world:
+Problematic news consumption and its relationship to mental
+and physical ill-being. \emph{Health Communication, 38}(12),
+2687-2697. https://doi.org/10.1080/10410236.2022.2106086
+
+\protect\hypertarget{ref-24}{}{}McLaughlin, B., Gotlieb, M.
+R., \& Mills, D. J. (2025). Problematic news consumption and
+its relationship to mental and physical health: A
+replication study. \emph{Health Communication, 40}(10),
+2016-2024. https://doi.org/10.1080/10410236.2024.2434955
+
+\protect\hypertarget{ref-13}{}{}Price, M., Legrand, A. C.,
+Brier, Z. M. F., van Stolk-Cooke, K., Peck, K., Dodds, P.
+S., Danforth, C. M., \& Adams, Z. W. (2022). Doomscrolling
+during COVID-19: The negative association between daily
+social and traditional media consumption and mental health
+symptoms during the COVID-19 pandemic. \emph{Psychological
+Trauma: Theory, Research, Practice, and Policy, 14}(8),
+1338-1346. https://doi.org/10.1037/tra0001202
+
+\protect\hypertarget{ref-14}{}{}Przybylski, A. K., \&
+Weinstein, N. (2013). Can you connect with me now? How the
+presence of mobile communication technology influences
+face-to-face conversation quality. \emph{Journal of Social
+and Personal Relationships, 30}(3), 237-246.
+https://doi.org/10.1177/0265407512453827
+
+\protect\hypertarget{ref-15}{}{}Reuters Institute for the
+Study of Journalism. (2025). \emph{Digital news report
+2025}. University of Oxford.
+https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025
+
+\protect\hypertarget{ref-16}{}{}Rozin, P., \& Royzman, E. B.
+(2001). Negativity bias, negativity dominance, and
+contagion. \emph{Personality and Social Psychology Review,
+5}(4), 296-320. https://doi.org/10.1207/S15327957PSPR0504\_2
+
+\protect\hypertarget{ref-17}{}{}Ruiz Pardo, A. C., \& Minda,
+J. P. (2022). Reexamining the ``brain drain'' effect: A
+replication of Ward et al.~(2017). \emph{Acta Psychologica,
+230}, Article 103717.
+https://doi.org/10.1016/j.actpsy.2022.103717
+
+\protect\hypertarget{ref-18}{}{}Satici, S. A., Gocet Tekin,
+E., Deniz, M. E., \& Satici, B. (2023). Doomscrolling scale:
+Its association with personality traits, psychological
+distress, social media use, and wellbeing. \emph{Applied
+Research in Quality of Life, 18}(2), 833-847.
+https://doi.org/10.1007/s11482-022-10110-7
+
+\protect\hypertarget{ref-19}{}{}Shabahang, R., Hwang, H.,
+Thomas, E. F., Aruguete, M. S., McCutcheon, L. E., Orosz,
+G., Hossein Khanzadeh, A. A., Mokhtari Chirani, B., \&
+Zsila, A. (2024). Doomscrolling evokes existential anxiety
+and fosters pessimism about human nature? Evidence from Iran
+and the United States. \emph{Computers in Human Behavior
+Reports, 15}, Article 100438.
+https://doi.org/10.1016/j.chbr.2024.100438
+
+\protect\hypertarget{ref-20}{}{}Sharma, B., Lee, S. S., \&
+Johnson, B. K. (2022). The dark at the end of the tunnel:
+Doomscrolling on social media newsfeeds. \emph{Technology,
+Mind, and Behavior, 3}(1), 144-156.
+https://doi.org/10.1037/tmb0000059
+
+\protect\hypertarget{ref-25}{}{}Taylor \& Francis Group.
+(2022, August 24). \emph{News addiction linked to not only
+poor mental wellbeing but physical health too, new study
+shows}. Press release, ScienceDaily.
+https://www.sciencedaily.com/releases/2022/08/220824102936.htm
+
+\protect\hypertarget{ref-21}{}{}Thompson, R. R., Jones, N.
+M., Holman, E. A., \& Silver, R. C. (2019). Media exposure
+to mass violence events can fuel a cycle of distress.
+\emph{Science Advances, 5}(4), Article eaav3502.
+https://doi.org/10.1126/sciadv.aav3502
+
+\protect\hypertarget{ref-26}{}{}University of Florida
+College of Journalism and Communications. (2022).
+\emph{Benjamin Johnson and UFCJC doctoral students describe
+doomscrolling and its impact on psychological well-being}.
+https://www.jou.ufl.edu/?p=464076
+
+\protect\hypertarget{ref-22}{}{}Ward, A. F., Duke, K.,
+Gneezy, A., \& Bos, M. W. (2017). Brain drain: The mere
+presence of one's own smartphone reduces available cognitive
+capacity. \emph{Journal of the Association for Consumer
+Research, 2}(2), 140-154. https://doi.org/10.1086/691462
+
+\protect\hypertarget{ref-27}{}{}World Economic Forum. (2022,
+January). \emph{Doomscrolling: How can we manage the growing
+addiction to negative news?}
+https://www.weforum.org/stories/2022/01/doomscrolling-behavior-social-media/
+
+\protect\hypertarget{ref-29}{}{}Yang, L., Tan, X., Lang, R.,
+Wang, T., \& Li, K. (2024). Reliability and validity of the
+Chinese version of the doomscrolling scale and the mediating
+role of doomscrolling in the bidirectional relationship
+between insomnia and depression. \emph{BMC Psychiatry, 24},
+Article 565. https://doi.org/10.1186/s12888-024-06006-5
+
+\protect\hypertarget{ref-23}{}{}Ytre-Arne, B., \& Moe, H.
+(2021). Doomscrolling, monitoring and avoiding: News use in
+COVID-19 pandemic lockdown. \emph{Journalism Studies,
+22}(13), 1739-1755. https://hdl.handle.net/11250/2838261
+
+\par\endgroup
+\end{document}
