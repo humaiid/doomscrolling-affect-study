@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this protocol or code, please cite it as below."
+title: "The Quiet Toll: Doomscrolling and the Narrowing of Everyday Emotion"
+type: software
+authors:
+  - family-names: "Alaryani"
+    given-names: "Humaid Bin Abed"
+    affiliation: "Zayed University"
+version: "0.2.0"
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/humaiid/doomscrolling-affect-study"
