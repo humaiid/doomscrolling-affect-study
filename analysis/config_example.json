@@ -1,0 +1,145 @@
+{
+  "_notes": [
+    "Map YOUR CSV column names to each scale. Item wording is not included for copyrighted or third-party instruments.",
+    "doomscrolling: Doomscrolling Scale, Sharma, Lee & Johnson (2022), doi:10.1037/tmb0000059. Get items and response format from the original article. [VERIFY: number of items (15 assumed) and response range (1-7 assumed) before use.]",
+    "negative_affect / positive_affect: use a validated affect measure you have permission to use (for example PANAS, Watson, Clark & Tellegen 1988 [VERIFY CITATION]). Set min/max to match it.",
+    "fasi_* scales are DRAFT items written for this project (see data/codebook.csv). They are not validated. Results are exploratory only."
+  ],
+  "id_column": "participant_id",
+  "min_item_prop": 0.8,
+  "n_bootstrap": 2000,
+  "seed": 12345,
+  "covariates": [
+    "age",
+    "social_media_hours_daily"
+  ],
+  "scales": {
+    "doomscrolling": {
+      "items": [
+        "ds_01",
+        "ds_02",
+        "ds_03",
+        "ds_04",
+        "ds_05",
+        "ds_06",
+        "ds_07",
+        "ds_08",
+        "ds_09",
+        "ds_10",
+        "ds_11",
+        "ds_12",
+        "ds_13",
+        "ds_14",
+        "ds_15"
+      ],
+      "min": 1,
+      "max": 7,
+      "reverse": [],
+      "validated": true,
+      "source": "Sharma et al. 2022 (verify range)"
+    },
+    "negative_affect": {
+      "items": [
+        "na_01",
+        "na_02",
+        "na_03",
+        "na_04",
+        "na_05",
+        "na_06",
+        "na_07",
+        "na_08",
+        "na_09",
+        "na_10"
+      ],
+      "min": 1,
+      "max": 5,
+      "reverse": [],
+      "validated": true,
+      "source": "Your chosen affect measure"
+    },
+    "positive_affect": {
+      "items": [
+        "pa_01",
+        "pa_02",
+        "pa_03",
+        "pa_04",
+        "pa_05",
+        "pa_06",
+        "pa_07",
+        "pa_08",
+        "pa_09",
+        "pa_10"
+      ],
+      "min": 1,
+      "max": 5,
+      "reverse": [],
+      "validated": true,
+      "source": "Your chosen affect measure"
+    },
+    "fasi_blunting": {
+      "items": [
+        "eb_1",
+        "eb_2",
+        "eb_3"
+      ],
+      "min": 1,
+      "max": 5,
+      "reverse": [],
+      "validated": false,
+      "source": "Draft, this project"
+    },
+    "fasi_hypervigilance": {
+      "items": [
+        "hv_1",
+        "hv_2",
+        "hv_3"
+      ],
+      "min": 1,
+      "max": 5,
+      "reverse": [],
+      "validated": false,
+      "source": "Draft, this project"
+    },
+    "fasi_helplessness": {
+      "items": [
+        "hl_1",
+        "hl_2",
+        "hl_3"
+      ],
+      "min": 1,
+      "max": 5,
+      "reverse": [],
+      "validated": false,
+      "source": "Draft, this project"
+    },
+    "fasi_awe_curiosity": {
+      "items": [
+        "ac_1",
+        "ac_2",
+        "ac_3"
+      ],
+      "min": 1,
+      "max": 5,
+      "reverse": [
+        "ac_3"
+      ],
+      "validated": false,
+      "source": "Draft, this project"
+    },
+    "fasi_presence": {
+      "items": [
+        "pr_1",
+        "pr_2",
+        "pr_3"
+      ],
+      "min": 1,
+      "max": 5,
+      "reverse": [
+        "pr_2",
+        "pr_3"
+      ],
+      "validated": false,
+      "source": "Draft, this project"
+    }
+  }
+}
